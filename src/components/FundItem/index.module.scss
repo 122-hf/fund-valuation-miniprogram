@@ -1,0 +1,86 @@
+@use '@/styles/variables.scss' as *;
+
+.fundItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  background-color: $color-bg-card;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:active {
+    background-color: $color-bg-subtle;
+  }
+}
+
+.left {
+  flex: 1;
+  min-width: 0;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+}
+
+.fundName {
+  font-size: 30rpx;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.updatedTag {
+  font-size: 20rpx;
+  color: $color-rise;
+  background-color: $color-rise-bg;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+  margin-left: 10rpx;
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
+.fundCode {
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+  display: block;
+  margin-top: 6rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.updateTime {
+  font-size: 22rpx;
+  color: $color-text-disabled;
+  display: block;
+  margin-top: 6rpx;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: $spacing-md;
+  flex-shrink: 0;
+}
+
+.changeRate {
+  font-size: 36rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.changeRateCompact {
+  font-size: 28rpx;
+}
+
+.netValue {
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+  margin-top: 4rpx;
+  font-variant-numeric: tabular-nums;
+}

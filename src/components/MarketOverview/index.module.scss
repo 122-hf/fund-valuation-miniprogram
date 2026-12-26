@@ -1,0 +1,381 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  margin: 24rpx $page-padding 0;
+}
+
+.loading {
+  padding: 80rpx 0;
+  text-align: center;
+  color: $color-text-tertiary;
+  font-size: $font-size-sm;
+}
+
+.section {
+  @include card-base;
+  padding: 30rpx 32rpx;
+  margin-bottom: 24rpx;
+}
+
+// 涨跌分布卡片视觉权重更强：淡暖渐变底，与纯白资讯卡区分主次
+.distributionCard {
+  background: linear-gradient(180deg, var(--color-distribution-from, #fff2e2) 0%, $color-bg-card 52%);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26rpx;
+}
+
+.sectionTitleRow {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.titleAccent {
+  width: 8rpx;
+  height: 26rpx;
+  border-radius: 6rpx;
+  background: linear-gradient(180deg, $color-primary-light, $color-primary);
+  margin-right: 14rpx;
+  flex-shrink: 0;
+}
+
+.sectionTitle {
+  font-size: 30rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: 1.3;
+}
+
+.updateTime {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+// 柱状图
+.barChart {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 232rpx;
+  padding: 0 2rpx;
+  margin-bottom: 30rpx;
+}
+
+.barItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.barValue {
+  font-size: 22rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  margin-bottom: 8rpx;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.barValueEmpty {
+  opacity: 0;
+}
+
+.bar {
+  width: 38rpx;
+  min-height: 10rpx;
+  border-radius: 12rpx 12rpx 6rpx 6rpx;
+  transition: height 0.4s ease;
+}
+
+.barFall {
+  background: linear-gradient(180deg, var(--color-bar-fall-start, #4cc08a), $color-fall);
+}
+
+.barRise {
+  background: linear-gradient(180deg, var(--color-bar-rise-start, #ff8a80), $color-rise);
+}
+
+.barFlat {
+  background: linear-gradient(180deg, $color-bar-muted, $color-bar-muted);
+}
+
+.barLabel {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  margin-top: 12rpx;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+// 涨跌比例条
+.ratioBar {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.ratioSide {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ratioSideRight {
+  justify-content: flex-end;
+}
+
+.ratioText {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+}
+
+.ratioNum {
+  font-size: 28rpx;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+  margin: 0 6rpx;
+  animation: valueFadeIn 0.32s ease;
+}
+
+@keyframes valueFadeIn {
+  0% {
+    opacity: 0.3;
+    transform: translateY(2rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ratioPercent {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  font-variant-numeric: tabular-nums;
+  margin-left: 2rpx;
+}
+
+.colorDown {
+  color: $color-fall;
+}
+
+.colorUp {
+  color: $color-rise;
+}
+
+.ratioProgress {
+  flex: 1;
+  height: 14rpx;
+  border-radius: 8rpx;
+  overflow: hidden;
+  display: flex;
+  background-color: $color-bg-hover;
+}
+
+.ratioDown {
+  background: linear-gradient(90deg, var(--color-bar-fall-start, #4cc08a), $color-fall);
+  transition: width 0.4s ease;
+}
+
+.ratioZero {
+  background-color: $color-bar-muted;
+  transition: width 0.4s ease;
+}
+
+.ratioUp {
+  background: linear-gradient(90deg, $color-rise, var(--color-bar-rise-start, #ff8a80));
+  transition: width 0.4s ease;
+}
+
+.ratioMeta {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx dashed $color-divider;
+  text-align: center;
+}
+
+.ratioMetaText {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  font-variant-numeric: tabular-nums;
+}
+
+.sectionTag {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+.newsHeaderRight {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+
+  .sectionTag {
+    margin-left: 0;
+    margin-right: 12rpx;
+  }
+
+  .updateTime {
+    margin-left: 0;
+  }
+}
+
+// 财经要闻
+.newsList {
+  margin-top: 2rpx;
+}
+
+.newsItem {
+  display: flex;
+  align-items: flex-start;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:first-child {
+    padding-top: 4rpx;
+  }
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 4rpx;
+  }
+
+  &:active {
+    opacity: 0.75;
+  }
+}
+
+// 要闻首条：左侧暖色竖线强调
+.newsItem.newsItemFirst {
+  position: relative;
+  margin-bottom: 10rpx;
+  padding: 20rpx 16rpx 22rpx 20rpx;
+  border-radius: 20rpx;
+  border-left: 6rpx solid $color-primary;
+  border-bottom: 1rpx solid $color-divider;
+  background: linear-gradient(90deg, $color-primary-bg 0%, rgba(255, 255, 255, 0) 88%);
+
+  .newsTitle {
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.newsRank {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 12rpx;
+  background-color: $color-bg-segment;
+  @include flex-center;
+  flex-shrink: 0;
+  margin-right: 18rpx;
+  margin-top: 4rpx;
+}
+
+.newsRankTop {
+  background: linear-gradient(135deg, $color-primary-light, $color-primary);
+}
+
+.newsRankText {
+  font-size: 22rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-tertiary;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.newsRankTextTop {
+  color: $color-text-white;
+}
+
+.newsBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.newsTitle {
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  line-height: 1.5;
+  display: block;
+  @include text-ellipsis-multi(2);
+}
+
+.newsMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12rpx;
+}
+
+.newsSource {
+  font-size: 20rpx;
+  color: $color-primary;
+  background-color: $color-primary-bg;
+  padding: 4rpx 14rpx;
+  border-radius: $radius-round;
+  line-height: 1.4;
+  max-width: 56%;
+  @include text-ellipsis;
+}
+
+.newsTime {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.newsToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 68rpx;
+  margin-top: 16rpx;
+  background-color: $color-bg-subtle;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-round;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.newsToggleText {
+  font-size: 24rpx;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+}
+
+.newsToggleArrow {
+  font-size: 20rpx;
+  color: $color-primary;
+  margin-left: 8rpx;
+  line-height: 1;
+}
+
+.empty {
+  padding: 48rpx 0;
+  text-align: center;
+}
+
+.emptyText {
+  font-size: 26rpx;
+  color: $color-text-tertiary;
+}

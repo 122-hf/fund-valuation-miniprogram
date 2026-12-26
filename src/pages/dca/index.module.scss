@@ -1,0 +1,685 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+  padding: 24rpx 0 64rpx;
+  box-sizing: border-box;
+}
+
+// 顶部标题
+.headerCard {
+  @include card-base;
+  margin: 0 $page-padding;
+  padding: 32rpx;
+  background: linear-gradient(135deg, var(--color-primary-bg, rgba(249, 115, 22, 0.12)), $color-bg-card 65%);
+}
+
+.pageTitle {
+  display: block;
+  font-size: 38rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: 1.3;
+}
+
+.pageDesc {
+  display: block;
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+  margin-top: 10rpx;
+}
+
+// 分段切换
+.tabWrap {
+  padding: 24rpx $page-padding 0;
+}
+
+.tabBar {
+  display: flex;
+  padding: 6rpx;
+  background-color: $color-bg-segment;
+  border-radius: $radius-round;
+}
+
+.tabItem {
+  flex: 1;
+  height: 68rpx;
+  border-radius: $radius-round;
+  @include flex-center;
+}
+
+.tabItemActive {
+  background-color: $color-bg-card;
+  box-shadow: $shadow-chip;
+
+  .tabText {
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.tabText {
+  font-size: 26rpx;
+  color: $color-text-secondary;
+}
+
+// 通用卡片
+.sectionCard {
+  @include card-base;
+  margin: 24rpx $page-padding 0;
+  padding: 28rpx 32rpx;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  font-size: 30rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: block;
+}
+
+.sectionCard > .sectionTitle {
+  margin-bottom: 20rpx;
+}
+
+.changeLink {
+  font-size: 24rpx;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+  padding: 6rpx 0 6rpx 20rpx;
+}
+
+// 已选基金
+.selectedFund {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22rpx;
+  padding: 24rpx;
+  background-color: $color-bg-subtle;
+  border: 1rpx solid $color-border;
+  border-radius: 24rpx;
+}
+
+.selectedFundInfo {
+  flex: 1;
+  min-width: 0;
+  margin-right: 20rpx;
+}
+
+.selectedFundName {
+  display: block;
+  font-size: 30rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.selectedFundCode {
+  display: block;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  margin-top: 6rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.selectedFundBadge {
+  font-size: 22rpx;
+  color: $color-primary;
+  background-color: $color-primary-bg;
+  padding: 8rpx 18rpx;
+  border-radius: $radius-round;
+  flex-shrink: 0;
+}
+
+// 搜索选择
+.searchBox {
+  display: flex;
+  align-items: center;
+  height: 80rpx;
+  margin-top: 20rpx;
+  padding: 0 24rpx;
+  background-color: $color-bg-subtle;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-round;
+}
+
+.searchInput {
+  flex: 1;
+  font-size: 26rpx;
+  color: $color-text-primary;
+}
+
+.searchPlaceholder {
+  color: $color-text-disabled;
+  font-size: 26rpx;
+}
+
+.searchClear {
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+  padding: 8rpx;
+  line-height: 1;
+}
+
+.pickerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24rpx 0 4rpx;
+}
+
+.pickerTitle {
+  font-size: 26rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+}
+
+.pickerHint {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+}
+
+.candidateItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 4rpx;
+  }
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.candidateActive {
+  .candidateName {
+    color: $color-primary;
+  }
+}
+
+.candidateInfo {
+  flex: 1;
+  min-width: 0;
+  margin-right: 20rpx;
+}
+
+.candidateName {
+  display: block;
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  line-height: 1.4;
+  @include text-ellipsis;
+}
+
+.candidateCode {
+  display: block;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  margin-top: 4rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.candidateCheck {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: $radius-round;
+  border: 1rpx solid $color-border;
+  background-color: $color-bg-subtle;
+  @include flex-center;
+  flex-shrink: 0;
+}
+
+.candidateCheckActive {
+  background-color: $color-primary;
+  border-color: $color-primary;
+
+  .candidateCheckText {
+    color: $color-text-white;
+  }
+}
+
+.candidateCheckText {
+  font-size: 26rpx;
+  color: $color-text-tertiary;
+  line-height: 1;
+  font-weight: $font-weight-semibold;
+}
+
+.pickerEmpty {
+  padding: 36rpx 0 16rpx;
+  text-align: center;
+}
+
+.pickerEmptyText {
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+}
+
+// 定投设置
+.periodRow {
+  display: flex;
+  padding: 6rpx;
+  margin-bottom: 24rpx;
+  background-color: $color-bg-segment;
+  border-radius: $radius-round;
+}
+
+.periodTab {
+  flex: 1;
+  height: 64rpx;
+  border-radius: $radius-round;
+  @include flex-center;
+}
+
+.periodTabActive {
+  background-color: $color-bg-card;
+  box-shadow: $shadow-chip;
+
+  .periodText {
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.periodText {
+  font-size: 24rpx;
+  color: $color-text-secondary;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.inputLabel {
+  font-size: 26rpx;
+  color: $color-text-secondary;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+
+.inputBox {
+  flex: 1;
+  max-width: 420rpx;
+  display: flex;
+  align-items: center;
+  height: 80rpx;
+  padding: 0 22rpx;
+  background-color: $color-bg-subtle;
+  border: 1rpx solid $color-border;
+  border-radius: 22rpx;
+  box-sizing: border-box;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 76rpx;
+  font-size: 30rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.inputCenter {
+  text-align: center;
+}
+
+.inputPlaceholder {
+  color: $color-text-disabled;
+  font-weight: $font-weight-normal;
+}
+
+.inputPrefix {
+  font-size: 26rpx;
+  color: $color-text-secondary;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.inputUnit {
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+.calcError {
+  display: block;
+  font-size: 22rpx;
+  color: $color-error;
+  margin: 4rpx 0 12rpx;
+  text-align: center;
+}
+
+.primaryBtn {
+  height: 88rpx;
+  margin-top: 12rpx;
+  border-radius: 26rpx;
+  background-color: $color-primary;
+  @include flex-center;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.btnDisabled {
+  opacity: 0.6;
+}
+
+.primaryBtnText {
+  font-size: 30rpx;
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+}
+
+// 回测结果
+.resultCard {
+  @include card-base;
+  margin: 24rpx $page-padding 0;
+  padding: 36rpx 32rpx 32rpx;
+  text-align: center;
+}
+
+.resultLabel {
+  display: block;
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+}
+
+.resultProfit {
+  display: block;
+  font-size: 68rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.2;
+  margin-top: 10rpx;
+  letter-spacing: -1rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.resultRate {
+  display: block;
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+  margin-top: 8rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.resultRange {
+  display: block;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  margin-top: 14rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.metricsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 28rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid $color-divider;
+  text-align: left;
+}
+
+.metricItem {
+  width: 33.33%;
+  margin-bottom: 22rpx;
+  box-sizing: border-box;
+  padding-right: 12rpx;
+
+  &:nth-last-child(-n + 3) {
+    margin-bottom: 0;
+  }
+}
+
+.metricLabel {
+  display: block;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  margin-bottom: 6rpx;
+}
+
+.metricValue {
+  display: block;
+  font-size: 28rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  font-variant-numeric: tabular-nums;
+}
+
+.metricFall {
+  color: $color-fall;
+}
+
+.saveBtn {
+  height: 84rpx;
+  margin-top: 30rpx;
+  border-radius: 24rpx;
+  background-color: $color-primary-bg;
+  @include flex-center;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.saveBtnText {
+  font-size: 28rpx;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+// 定投明细
+.recordsCard {
+  @include card-base;
+  margin: 24rpx $page-padding 0;
+  padding: 28rpx 32rpx 20rpx;
+}
+
+.recordsCard .sectionTitle {
+  margin-bottom: 18rpx;
+}
+
+.recordsHeader {
+  display: flex;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.recordRow {
+  display: flex;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+}
+
+.recordColDate {
+  flex: 1.3;
+  font-size: 24rpx;
+  color: $color-text-secondary;
+  font-variant-numeric: tabular-nums;
+}
+
+.recordColNav {
+  flex: 1;
+  font-size: 24rpx;
+  color: $color-text-secondary;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.recordColShares {
+  flex: 1.2;
+  font-size: 24rpx;
+  color: $color-text-secondary;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.recordsHeader .recordColDate,
+.recordsHeader .recordColNav,
+.recordsHeader .recordColShares {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+}
+
+.recordsTip {
+  display: block;
+  font-size: 22rpx;
+  color: $color-text-disabled;
+  margin-top: 14rpx;
+  line-height: 1.5;
+}
+
+// 我的定投计划
+.plansWrap {
+  padding-top: 4rpx;
+}
+
+.planCard {
+  @include card-base;
+  margin: 24rpx $page-padding 0;
+  padding: 28rpx 32rpx;
+}
+
+.planHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.planInfo {
+  flex: 1;
+  min-width: 0;
+  margin-right: 20rpx;
+}
+
+.planName {
+  display: block;
+  font-size: 30rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.planCode {
+  display: block;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  margin-top: 6rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.planDelete {
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+  padding: 6rpx 0 6rpx 20rpx;
+  flex-shrink: 0;
+}
+
+.planConfig {
+  display: block;
+  font-size: 24rpx;
+  color: $color-text-secondary;
+  margin-top: 14rpx;
+}
+
+.planLoading {
+  display: block;
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+  margin-top: 20rpx;
+}
+
+.planStats {
+  display: flex;
+  margin-top: 22rpx;
+  padding: 20rpx 0;
+  border-top: 1rpx solid $color-divider;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.planStat {
+  flex: 1;
+  min-width: 0;
+}
+
+.planStatLabel {
+  display: block;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  margin-bottom: 8rpx;
+}
+
+.planStatValue {
+  display: block;
+  font-size: 28rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  font-variant-numeric: tabular-nums;
+}
+
+.planFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+}
+
+.planFooterText {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  flex: 1;
+  min-width: 0;
+  margin-right: 16rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.planViewBtn {
+  padding: 10rpx 22rpx;
+  background-color: $color-primary-bg;
+  border-radius: $radius-round;
+  flex-shrink: 0;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.planViewText {
+  font-size: 24rpx;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.disclaimer {
+  padding: 28rpx $page-padding 0;
+  text-align: center;
+}
+
+.disclaimerText {
+  font-size: 22rpx;
+  color: $color-text-disabled;
+  line-height: $line-height-loose;
+}

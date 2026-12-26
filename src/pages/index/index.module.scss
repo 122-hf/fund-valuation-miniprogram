@@ -1,0 +1,481 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+}
+
+// ============ Hero 头部 ============
+.hero {
+  position: relative;
+  padding: 16rpx 0 10rpx;
+  background: linear-gradient(
+    180deg,
+    var(--color-hero-from, #ffedd9) 0%,
+    var(--color-hero-mid, #fff2e3) 58%,
+    var(--color-hero-to, #fff6ec) 100%
+  );
+  overflow: hidden;
+}
+
+.heroDecor1 {
+  position: absolute;
+  top: -100rpx;
+  right: -70rpx;
+  width: 280rpx;
+  height: 280rpx;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--color-hero-glow-1, rgba(255, 171, 102, 0.34)) 0%,
+    rgba(255, 171, 102, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.heroDecor2 {
+  position: absolute;
+  top: 170rpx;
+  left: -90rpx;
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--color-hero-glow-2, rgba(255, 214, 165, 0.42)) 0%,
+    rgba(255, 214, 165, 0) 70%
+  );
+  pointer-events: none;
+}
+
+// 搜索栏
+.searchWrap {
+  position: relative;
+  z-index: 1;
+  padding: 0 $page-padding;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  height: 84rpx;
+  padding: 0 10rpx 0 20rpx;
+  background-color: var(--color-card-translucent, rgba(255, 255, 255, 0.86));
+  border: 2rpx solid var(--color-search-border, rgba(249, 115, 22, 0.2));
+  box-shadow: var(--shadow-card, 0 8rpx 24rpx rgba(196, 130, 80, 0.14));
+  border-radius: $radius-round;
+  transition: background-color $transition-fast, border-color $transition-fast;
+
+  &:active {
+    background-color: var(--color-press-warm, rgba(249, 115, 22, 0.08));
+  }
+}
+
+.searchIconWrap {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background-color: $color-primary-bg;
+  @include flex-center;
+  flex-shrink: 0;
+}
+
+.searchIcon {
+  position: relative;
+  width: 20rpx;
+  height: 20rpx;
+  border: 3rpx solid $color-primary;
+  border-radius: 50%;
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: -8rpx;
+    bottom: -7rpx;
+    width: 3rpx;
+    height: 12rpx;
+    background-color: $color-primary;
+    border-radius: 2rpx;
+    transform: rotate(-45deg);
+  }
+}
+
+.searchPlaceholder {
+  flex: 1;
+  min-width: 0;
+  margin-left: 16rpx;
+  font-size: 28rpx;
+  color: $color-text-tertiary;
+  @include text-ellipsis;
+}
+
+.searchBtn {
+  height: 64rpx;
+  padding: 0 28rpx;
+  border-radius: $radius-round;
+  background: linear-gradient(135deg, $color-primary-light, $color-primary);
+  box-shadow: var(--shadow-primary-btn, 0 4rpx 12rpx rgba(249, 115, 22, 0.3));
+  @include flex-center;
+  flex-shrink: 0;
+}
+
+.searchBtnText {
+  font-size: 24rpx;
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+}
+
+// 大盘指数面板
+.indexSection {
+  position: relative;
+  z-index: 1;
+  padding: 24rpx $page-padding 0;
+}
+
+.indexPanel {
+  background-color: var(--color-card-translucent, rgba(255, 255, 255, 0.86));
+  border-radius: 32rpx;
+  border: 1rpx solid var(--color-index-border, rgba(255, 255, 255, 0.6));
+  box-shadow: var(--shadow-card-hover, 0 10rpx 30rpx rgba(196, 130, 80, 0.14));
+  padding: 22rpx 8rpx 8rpx;
+}
+
+.indexHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20rpx 8rpx;
+}
+
+.indexHeaderLeft {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.marketDot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.marketDotUp {
+  background-color: $color-rise;
+  box-shadow: 0 0 0 6rpx $color-rise-bg;
+}
+
+.marketDotDown {
+  background-color: $color-fall;
+  box-shadow: 0 0 0 6rpx $color-fall-bg;
+}
+
+.marketDotFlat {
+  background-color: $color-flat;
+}
+
+.indexHeaderTitle {
+  font-size: 28rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: 1.3;
+}
+
+.marketStatus {
+  margin-left: 14rpx;
+  padding: 2rpx 14rpx;
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  background-color: $color-bg-hover;
+  border-radius: $radius-round;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.marketStatusLive {
+  color: $color-primary;
+  background-color: $color-primary-bg;
+  font-weight: $font-weight-medium;
+}
+
+.indexHeaderTime {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+.indexRow {
+  display: flex;
+  align-items: stretch;
+}
+
+// ============ 快捷工具入口 ============
+.quickGrid {
+  display: flex;
+  padding: 14rpx $page-padding 0;
+}
+
+.quickItem {
+  @include card-base;
+  flex: 1;
+  min-width: 0;
+  margin-right: 16rpx;
+  padding: 24rpx 10rpx 22rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform $transition-fast, background-color $transition-fast, box-shadow $transition-fast;
+
+  &:last-child {
+    margin-right: 0;
+  }
+
+  &:active {
+    background-color: var(--color-press-warm, rgba(249, 115, 22, 0.08));
+    box-shadow: $shadow-card-hover;
+    transform: scale(0.97);
+  }
+}
+
+.quickIcon {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 22rpx;
+  @include flex-center;
+  box-shadow: 0 6rpx 14rpx rgba(249, 115, 22, 0.22);
+}
+
+.quickIconFlow {
+  background: linear-gradient(135deg, #ffb36b, #f97316);
+}
+
+.quickIconDca {
+  background: linear-gradient(135deg, #ffd166, #f59e0b);
+}
+
+.quickIconCompare {
+  background: linear-gradient(135deg, #ff9a9e, #f472b6);
+}
+
+.quickIconText {
+  font-size: 30rpx;
+  color: $color-text-white;
+  font-weight: $font-weight-semibold;
+  line-height: 1;
+}
+
+.quickTitle {
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: 1.3;
+}
+
+.quickDesc {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  line-height: 1.3;
+}
+
+// ============ 通用板块标题 ============
+.flowSection {
+  margin-top: 14rpx;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx $page-padding 16rpx;
+}
+
+.sectionTitleRow {
+  display: flex;
+  align-items: center;
+}
+
+.titleAccent {
+  width: 8rpx;
+  height: 26rpx;
+  border-radius: 6rpx;
+  background: linear-gradient(180deg, $color-primary-light, $color-primary);
+  margin-right: 14rpx;
+}
+
+.sectionTitle {
+  font-size: 30rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: 1.3;
+}
+
+.sectionHint {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+}
+
+// ============ 大盘资金流向 ============
+.flowCard {
+  @include card-base;
+  margin: 0 $page-padding;
+  padding: 28rpx;
+}
+
+.flowMain {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.flowMainInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.flowMainLabel {
+  font-size: 24rpx;
+  color: $color-text-secondary;
+}
+
+.flowMainValue {
+  font-size: 48rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.25;
+  margin-top: 6rpx;
+  letter-spacing: -0.5rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.flowMainBadge {
+  padding: 8rpx 20rpx;
+  border-radius: $radius-round;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.flowBadgeUp {
+  background-color: $color-rise-bg;
+
+  .flowMainBadgeText {
+    color: $color-rise;
+  }
+}
+
+.flowBadgeDown {
+  background-color: $color-fall-bg;
+
+  .flowMainBadgeText {
+    color: $color-fall;
+  }
+}
+
+.flowMainBadgeText {
+  font-size: 22rpx;
+  font-weight: $font-weight-medium;
+  line-height: 1.4;
+}
+
+.flowGrid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 20rpx -8rpx 0;
+}
+
+.flowTile {
+  width: calc(50% - 16rpx);
+  margin: 8rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 22rpx;
+  box-sizing: border-box;
+}
+
+.flowTileUp {
+  background-color: var(--color-flow-up-bg, rgba(239, 83, 80, 0.07));
+}
+
+.flowTileDown {
+  background-color: var(--color-flow-down-bg, rgba(47, 163, 107, 0.07));
+}
+
+.flowTileHead {
+  display: flex;
+  align-items: center;
+}
+
+.flowDot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  margin-right: 10rpx;
+  flex-shrink: 0;
+}
+
+.flowDotUp {
+  background-color: $color-rise;
+}
+
+.flowDotDown {
+  background-color: $color-fall;
+}
+
+.flowLabel {
+  font-size: 24rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+}
+
+.flowTag {
+  margin-left: auto;
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+}
+
+.flowValue {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 32rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  animation: valueFadeIn 0.32s ease;
+}
+
+.flowMainValue {
+  animation: valueFadeIn 0.32s ease;
+}
+
+@keyframes valueFadeIn {
+  0% {
+    opacity: 0.3;
+    transform: translateY(2rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ============ 合规提示 ============
+.disclaimer {
+  padding: 28rpx $page-padding 0;
+  text-align: center;
+}
+
+.disclaimerText {
+  font-size: 22rpx;
+  color: $color-text-disabled;
+  line-height: 1.6;
+}
+
+.bottomSpacer {
+  height: 48rpx;
+}

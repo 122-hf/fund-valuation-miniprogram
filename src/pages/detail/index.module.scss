@@ -1,0 +1,871 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+  padding-bottom: 160rpx;
+  overflow-y: auto;
+}
+
+.loadingCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.loadingText {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+}
+
+// 基础信息
+.header {
+  padding: 32rpx $page-padding 28rpx;
+  background-color: $color-bg-card;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+}
+
+.fundName {
+  font-size: 40rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.updatedTag {
+  font-size: 20rpx;
+  font-weight: $font-weight-medium;
+  color: $color-rise;
+  background-color: $color-rise-bg;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
+.tagRow {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.codeTag {
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+  background-color: $color-bg-hover;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.typeTag {
+  font-size: 24rpx;
+  color: $color-primary;
+  background-color: $color-primary-bg;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+}
+
+// 估值卡片
+.estimateCard {
+  @include card-base;
+  margin: 24rpx $page-padding;
+  overflow: hidden;
+}
+
+.estimateMain {
+  padding: 40rpx 32rpx 32rpx;
+  text-align: center;
+}
+
+.estimateLabel {
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.estimateValue {
+  font-size: 72rpx;
+  font-weight: $font-weight-semibold;
+  display: block;
+  line-height: 1.1;
+  letter-spacing: -1rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.estimateRow {
+  display: flex;
+  padding: 0 32rpx;
+}
+
+.estimateItem {
+  flex: 1;
+  text-align: center;
+  padding: 0 0 32rpx;
+
+  & + .estimateItem {
+    border-left: 1rpx solid $color-divider;
+  }
+}
+
+.itemLabel {
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.itemValue {
+  font-size: 32rpx;
+  font-weight: $font-weight-medium;
+  font-variant-numeric: tabular-nums;
+}
+
+.estimateMeta {
+  padding: 20rpx 32rpx;
+  border-top: 1rpx solid $color-divider;
+  background-color: $color-bg-subtle;
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.metaText {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  font-variant-numeric: tabular-nums;
+}
+
+.disclaimerBar {
+  padding: 20rpx 32rpx;
+  border-top: 1rpx solid $color-divider;
+}
+
+.disclaimerText {
+  font-size: 22rpx;
+  color: $color-text-disabled;
+  line-height: 1.6;
+}
+
+// 图表区域
+.chartSection {
+  @include card-base;
+  margin: 24rpx $page-padding;
+  padding: 32rpx;
+}
+
+.chartHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+
+  .sectionTitle {
+    margin-bottom: 0;
+  }
+}
+
+.dcaEntry {
+  font-size: 24rpx;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+  padding: 6rpx 0 6rpx 20rpx;
+  flex-shrink: 0;
+}
+
+.sectionTitle {
+  font-size: 30rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+// 历史净值Tabs
+.historyTabs {
+  display: flex;
+  border-bottom: 1rpx solid $color-divider;
+  margin-bottom: 24rpx;
+}
+
+.historyTab {
+  flex: 1;
+  padding: 0 0 18rpx;
+  text-align: center;
+  position: relative;
+}
+
+.historyTabText {
+  font-size: 26rpx;
+  color: $color-text-secondary;
+
+  .activeHistoryTab & {
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.activeHistoryTab {
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -1rpx;
+    transform: translateX(-50%);
+    width: 48rpx;
+    height: 4rpx;
+    background-color: $color-primary;
+    border-radius: 2rpx;
+  }
+}
+
+// 区间统计
+.periodStats {
+  display: flex;
+  background-color: $color-bg-subtle;
+  border-radius: 16rpx;
+  padding: 24rpx 0;
+  margin-bottom: 24rpx;
+}
+
+.statItem {
+  flex: 1;
+  text-align: center;
+
+  & + .statItem {
+    border-left: 1rpx solid $color-divider;
+  }
+}
+
+.statLabel {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.statValue {
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  font-variant-numeric: tabular-nums;
+}
+
+// 基金档案
+.infoSection {
+  @include card-base;
+  margin: 24rpx $page-padding;
+  overflow: hidden;
+}
+
+.infoHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+
+  .sectionTitle {
+    margin-bottom: 0;
+  }
+}
+
+.expandIcon {
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+}
+
+.infoList {
+  padding: 0 32rpx 16rpx;
+}
+
+.infoItem {
+  display: flex;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.infoLabel {
+  font-size: 26rpx;
+  color: $color-text-tertiary;
+}
+
+.infoValue {
+  font-size: 26rpx;
+  color: $color-text-primary;
+  font-variant-numeric: tabular-nums;
+}
+
+.bottomSpacer {
+  height: 40rpx;
+}
+
+// 底部操作栏
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  padding: 20rpx $page-padding;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background-color: $color-bg-card;
+  border-top: 1rpx solid $color-border;
+  gap: 20rpx;
+  z-index: 100;
+}
+
+.watchlistBtn {
+  flex: 1.4;
+  @include button-reset;
+  height: 88rpx;
+  border-radius: 24rpx;
+  background-color: $color-primary;
+  color: $color-text-white;
+
+  &.removeBtn {
+    background-color: $color-bg-hover;
+    border: 1rpx solid $color-border;
+  }
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.watchlistBtnText {
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+  color: $color-text-white;
+
+  .removeBtn & {
+    color: $color-text-secondary;
+  }
+}
+
+.shareBtn {
+  flex: 1;
+  @include button-reset;
+  height: 88rpx;
+  border-radius: 24rpx;
+  background-color: $color-bg-hover;
+  color: $color-text-secondary;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.shareBtnText {
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+  color: $color-text-secondary;
+}
+
+// 历史净值列表
+.historyList {
+  margin-top: 24rpx;
+}
+
+.historyListHeader {
+  display: flex;
+  padding: 0 0 16rpx;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.historyListHeaderCell {
+  flex: 1;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  text-align: center;
+
+  &:first-child {
+    text-align: left;
+  }
+
+  &:last-child {
+    text-align: right;
+  }
+}
+
+.historyListItem {
+  display: flex;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.historyListCell {
+  flex: 1;
+  font-size: 26rpx;
+  color: $color-text-secondary;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+
+  &:first-child {
+    text-align: left;
+  }
+
+  &:last-child {
+    text-align: right;
+  }
+}
+
+.emptyWrap {
+  padding: 48rpx 0;
+  text-align: center;
+}
+
+.emptyText {
+  font-size: 26rpx;
+  color: $color-text-tertiary;
+}
+
+// 我的持仓卡片
+.holdingCard {
+  @include card-base;
+  margin: 24rpx $page-padding 0;
+  padding: 28rpx 32rpx;
+}
+
+.holdingHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.holdingTitle {
+  font-size: 30rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.holdingEdit {
+  font-size: 24rpx;
+  color: $color-primary;
+  padding: 4rpx 8rpx;
+}
+
+.holdingMain {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.holdingLabel {
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.holdingProfit {
+  font-size: 44rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.holdingRateTag {
+  font-size: 24rpx;
+  font-weight: $font-weight-medium;
+  padding: 6rpx 16rpx;
+  border-radius: $radius-round;
+  background-color: $color-bg-subtle;
+  font-variant-numeric: tabular-nums;
+  margin-top: 34rpx;
+}
+
+.holdingGrid {
+  display: flex;
+  margin-top: 24rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid $color-divider;
+}
+
+.holdingItem {
+  flex: 1;
+  min-width: 0;
+}
+
+.holdingItemLabel {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.holdingItemValue {
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  font-variant-numeric: tabular-nums;
+}
+
+.holdingMeta {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  display: block;
+  margin-top: 20rpx;
+  line-height: 1.5;
+}
+
+// 底部持仓按钮
+.holdingBtn {
+  flex: 1;
+  @include button-reset;
+  height: 88rpx;
+  border-radius: 24rpx;
+  background-color: $color-primary-bg;
+  color: $color-primary;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.holdingBtnText {
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+  color: $color-primary;
+}
+
+// 持仓编辑弹层
+.sheetMask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  background-color: $color-bg-mask;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 48rpx;
+  box-sizing: border-box;
+}
+
+.sheetPanel {
+  width: 100%;
+  background-color: $color-bg-card;
+  border-radius: 36rpx;
+  padding: 36rpx 32rpx 32rpx;
+  box-shadow: $shadow-popup;
+  box-sizing: border-box;
+}
+
+.sheetTitle {
+  display: block;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.sheetDesc {
+  display: block;
+  text-align: center;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  margin-top: 8rpx;
+  margin-bottom: 24rpx;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.inputLabel {
+  font-size: 26rpx;
+  color: $color-text-secondary;
+  flex-shrink: 0;
+  width: 200rpx;
+}
+
+.inputBox {
+  flex: 1;
+  height: 76rpx;
+  padding: 0 24rpx;
+  background-color: $color-bg-subtle;
+  border: 1rpx solid $color-border;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  color: $color-text-primary;
+  text-align: right;
+  box-sizing: border-box;
+}
+
+.inputPlaceholder {
+  color: $color-text-disabled;
+  font-size: 26rpx;
+}
+
+.inputError {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: $color-error;
+}
+
+.sheetActions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 32rpx;
+}
+
+.sheetDangerBtn {
+  flex: 1;
+  height: 84rpx;
+  border-radius: 24rpx;
+  background-color: $color-rise-bg;
+  @include flex-center;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.sheetDangerText {
+  font-size: 28rpx;
+  color: $color-rise;
+  font-weight: $font-weight-medium;
+}
+
+.sheetPrimaryBtn {
+  flex: 2;
+  height: 84rpx;
+  border-radius: 24rpx;
+  background-color: $color-primary;
+  @include flex-center;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.sheetPrimaryText {
+  font-size: 28rpx;
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+}
+
+.sheetCancel {
+  margin-top: 20rpx;
+  height: 84rpx;
+  border-radius: 24rpx;
+  @include flex-center;
+  background-color: $color-bg-hover;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.sheetCancelText {
+  font-size: 28rpx;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+}
+
+// 当日估值走势 & 准确度复盘
+.trendCard,
+.stocksCard {
+  @include card-base;
+  margin: 24rpx $page-padding 0;
+  padding: 28rpx 32rpx;
+}
+
+.trendHint {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+}
+
+.trendRange {
+  display: block;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  margin-bottom: 8rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.trendEmpty {
+  padding: 36rpx 0;
+  text-align: center;
+}
+
+.trendEmptyText {
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+}
+
+.reviewBox {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid $color-divider;
+}
+
+.reviewTitle {
+  display: block;
+  font-size: 26rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-bottom: 16rpx;
+}
+
+.reviewGrid {
+  display: flex;
+}
+
+.reviewItem {
+  flex: 1;
+  min-width: 0;
+}
+
+.reviewLabel {
+  display: block;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  margin-bottom: 8rpx;
+}
+
+.reviewValue {
+  display: block;
+  font-size: 28rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  font-variant-numeric: tabular-nums;
+}
+
+.reviewTip {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  line-height: 1.6;
+}
+
+// 重仓股穿透
+.stocksHeaderRow {
+  display: flex;
+  align-items: center;
+  padding: 6rpx 0 14rpx;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.stockColName {
+  flex: 1;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+}
+
+.stockColWeight {
+  width: 120rpx;
+  text-align: right;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+}
+
+.stockColRate {
+  width: 140rpx;
+  text-align: right;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+}
+
+.stockRow {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.stockInfo {
+  flex: 1;
+  min-width: 0;
+  margin-right: 12rpx;
+}
+
+.stockName {
+  display: block;
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.stockCode {
+  display: block;
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  margin-top: 4rpx;
+  @include text-ellipsis;
+}
+
+.stockWeight {
+  width: 120rpx;
+  text-align: right;
+  font-size: 26rpx;
+  color: $color-text-secondary;
+  font-variant-numeric: tabular-nums;
+}
+
+.stockRate {
+  width: 140rpx;
+  text-align: right;
+  font-size: 28rpx;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+}
+
+.stocksSummary {
+  margin-top: 20rpx;
+}
+
+.stocksSummaryText {
+  display: block;
+  font-size: 22rpx;
+  color: $color-text-secondary;
+  line-height: 1.7;
+}
+
+.stocksContribution {
+  font-weight: $font-weight-semibold;
+}
+
+.stocksSummaryHint {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  line-height: 1.6;
+}

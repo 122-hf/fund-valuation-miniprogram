@@ -1,0 +1,51 @@
+export default defineAppConfig({
+  pages: [
+    'pages/index/index',
+    'pages/watchlist/index',
+    'pages/mine/index',
+    'pages/flow/index',
+    'pages/search/index',
+    'pages/detail/index',
+    'pages/index-detail/index',
+    'pages/sector-detail/index',
+    'pages/news-detail/index',
+    'pages/compare/index',
+    'pages/dca/index',
+  ],
+  lazyCodeLoading: 'requiredComponents',
+  sitemapLocation: 'sitemap.json',
+  window: {
+    backgroundTextStyle: 'dark',
+    navigationBarBackgroundColor: '#fff6ec',
+    navigationBarTitleText: '基金估值',
+    navigationBarTextStyle: 'black',
+    backgroundColor: '#fff6ec',
+    enablePullDownRefresh: false,
+  },
+  tabBar: {
+    color: '#b09a8e',
+    selectedColor: '#f97316',
+    backgroundColor: '#fffdf9',
+    borderStyle: 'white',
+    list: [
+      {
+        pagePath: 'pages/index/index',
+        text: '首页',
+        iconPath: 'assets/tabbar/home.png',
+        selectedIconPath: 'assets/tabbar/home-active.png',
+      },
+      {
+        pagePath: 'pages/watchlist/index',
+        text: '自选',
+        iconPath: 'assets/tabbar/star.png',
+        selectedIconPath: 'assets/tabbar/star-active.png',
+      },
+      {
+        pagePath: 'pages/mine/index',
+        text: '我的',
+        iconPath: 'assets/tabbar/user.png',
+        selectedIconPath: 'assets/tabbar/user-active.png',
+      },
+    ],
+  },
+})

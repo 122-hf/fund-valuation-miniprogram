@@ -1,0 +1,64 @@
+@use '@/styles/variables.scss' as *;
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx $spacing-lg;
+}
+
+.illustration {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 36rpx;
+  background-color: $color-bg-card;
+  border: 1rpx solid $color-card-border;
+  box-shadow: $shadow-card;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  margin-bottom: $spacing-lg;
+}
+
+.bar {
+  width: 12rpx;
+  border-radius: 6rpx;
+  background-color: $color-bar-muted;
+}
+
+.barShort {
+  height: 28rpx;
+}
+
+.barTall {
+  height: 52rpx;
+  background-color: $color-primary-bg-strong;
+}
+
+.barMid {
+  height: 38rpx;
+}
+
+.text {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+  margin-bottom: 40rpx;
+}
+
+.button {
+  @include button-reset;
+  background-color: $color-primary;
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  padding: 0 $spacing-xl;
+  height: 80rpx;
+  border-radius: 24rpx;
+  min-width: 220rpx;
+
+  &:active {
+    opacity: 0.85;
+  }
+}

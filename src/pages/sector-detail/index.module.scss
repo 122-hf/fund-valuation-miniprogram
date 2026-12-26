@@ -1,0 +1,129 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+  padding-bottom: 48rpx;
+}
+
+.header {
+  background-color: $color-bg-card;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: block;
+  margin-bottom: 8rpx;
+  line-height: 1.3;
+}
+
+.subtitle {
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+}
+
+.loading {
+  padding: 100rpx 0;
+  text-align: center;
+  color: $color-text-tertiary;
+  font-size: $font-size-sm;
+}
+
+.list {
+  padding: 0 $page-padding;
+}
+
+.item {
+  @include card-base;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+
+  &:active {
+    background-color: $color-bg-subtle;
+  }
+}
+
+.left {
+  flex: 1;
+  min-width: 0;
+  margin-right: 20rpx;
+}
+
+.fundName {
+  font-size: 30rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  display: block;
+  margin-bottom: 8rpx;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fundCode {
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+  font-variant-numeric: tabular-nums;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.navInfo,
+.estimateInfo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.navLabel {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  margin-right: 8rpx;
+}
+
+.navValue,
+.estimateValue {
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-right: 14rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.navChange {
+  font-size: 28rpx;
+  font-weight: $font-weight-semibold;
+  min-width: 110rpx;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.updateTime {
+  font-size: 20rpx;
+  color: $color-text-disabled;
+  margin-top: 2rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.emptyWrap {
+  padding: 100rpx 0;
+  text-align: center;
+}
+
+.emptyText {
+  font-size: 26rpx;
+  color: $color-text-tertiary;
+}

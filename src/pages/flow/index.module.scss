@@ -1,0 +1,175 @@
+@use '@/styles/variables.scss' as *;
+
+.flowPage {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+  padding-bottom: 48rpx;
+}
+
+// 顶部
+.topBar {
+  padding: 20rpx $page-padding 0;
+}
+
+.tabs {
+  display: flex;
+  padding: 6rpx;
+  background-color: $color-bg-segment;
+  border-radius: $radius-round;
+}
+
+.tab {
+  flex: 1;
+  padding: 14rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  color: $color-text-secondary;
+  border-radius: $radius-round;
+
+  &.active {
+    background-color: $color-bg-card;
+    box-shadow: $shadow-chip;
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.subtitle {
+  display: block;
+  margin-top: 16rpx;
+  padding-left: 8rpx;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+}
+
+// 汇总卡片
+.summaryCard {
+  @include card-base;
+  margin: 24rpx $page-padding 0;
+  padding: 28rpx 0;
+  display: flex;
+}
+
+.summaryItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+
+  & + .summaryItem {
+    border-left: 1rpx solid $color-divider;
+  }
+}
+
+.summaryLabel {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+}
+
+.summaryValue {
+  font-size: 30rpx;
+  font-weight: $font-weight-semibold;
+  margin-top: 10rpx;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+// 列表
+.list {
+  @include card-base;
+  margin: 24rpx $page-padding 0;
+  padding: 0 28rpx;
+  overflow: hidden;
+}
+
+.sectorItem {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:active {
+    opacity: 0.75;
+  }
+}
+
+.rank {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 12rpx;
+  @include flex-center;
+  font-size: 22rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-tertiary;
+  background-color: $color-bg-hover;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.rankTop {
+  color: $color-primary;
+  background-color: $color-primary-bg;
+}
+
+.sectorInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.sectorName {
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.sectorChange {
+  font-size: 24rpx;
+  margin-top: 4rpx;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.flowRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.mainFlow {
+  font-size: 30rpx;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.mainRatio {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  margin-top: 4rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.emptyWrap {
+  padding: 100rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.emptyText {
+  font-size: 26rpx;
+  color: $color-text-tertiary;
+}

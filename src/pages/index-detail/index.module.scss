@@ -1,0 +1,225 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+  overflow-y: auto;
+}
+
+.loadingCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.loadingText {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+}
+
+// ============ 核心数据区 ============
+.headerCard {
+  background-color: $color-bg-card;
+  padding: 32rpx $page-padding 24rpx;
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.indexName {
+  font-size: 34rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.indexCode {
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+  background-color: $color-bg-hover;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.bigPoint {
+  font-size: 72rpx;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -1rpx;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.changeRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 28rpx;
+}
+
+.changeText {
+  font-size: 30rpx;
+  font-weight: $font-weight-medium;
+  font-variant-numeric: tabular-nums;
+}
+
+.changeRate {
+  margin-left: 24rpx;
+}
+
+.metaGrid {
+  display: flex;
+  padding: 20rpx 0;
+  border-top: 1rpx solid $color-divider;
+}
+
+.metaItem {
+  flex: 1;
+  text-align: center;
+}
+
+.metaLabel {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.metaValue {
+  font-size: 26rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  font-variant-numeric: tabular-nums;
+}
+
+.updateTime {
+  display: block;
+  text-align: right;
+  font-size: 22rpx;
+  color: $color-text-disabled;
+  margin-top: 12rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+// ============ 图表区域 ============
+.chartCard {
+  @include card-base;
+  margin: 24rpx $page-padding;
+  padding: 28rpx;
+  overflow: hidden;
+}
+
+.chartTabs {
+  display: inline-flex;
+  padding: 6rpx;
+  background-color: $color-bg-segment;
+  border-radius: $radius-round;
+  margin-bottom: 20rpx;
+}
+
+.chartTab {
+  padding: 10rpx 36rpx;
+  border-radius: $radius-round;
+
+  &.activeChartTab {
+    background-color: $color-bg-card;
+    box-shadow: $shadow-chip;
+  }
+}
+
+.chartTabText {
+  font-size: 26rpx;
+  color: $color-text-secondary;
+
+  .activeChartTab & {
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+  }
+}
+
+// 图表容器
+.chartWrap {
+  padding: 8rpx 0;
+}
+
+// 无数据
+.noData {
+  height: 380rpx;
+  @include flex-center;
+}
+
+.noDataText {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+}
+
+// 图例
+.chartLegend {
+  display: flex;
+  justify-content: center;
+  gap: 40rpx;
+  padding-top: 16rpx;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.legendLine {
+  width: 28rpx;
+  height: 4rpx;
+  border-radius: 2rpx;
+}
+
+.legendText {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+}
+
+// ============ 指数说明 ============
+.infoCard {
+  @include card-base;
+  margin: 24rpx $page-padding;
+  padding: 32rpx;
+}
+
+.infoTitle {
+  font-size: 30rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.infoLabel {
+  font-size: 26rpx;
+  color: $color-text-tertiary;
+}
+
+.infoValue {
+  font-size: 26rpx;
+  color: $color-text-primary;
+}
+
+.bottomSpacer {
+  height: 48rpx;
+}

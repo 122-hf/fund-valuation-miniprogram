@@ -1,0 +1,1363 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+}
+
+// ============ Hero 头部 ============
+.hero {
+  position: relative;
+  padding: 16rpx 0 14rpx;
+  background: linear-gradient(
+    180deg,
+    var(--color-hero-from, #fff6ec) 0%,
+    var(--color-hero-mid, #ffe9d1) 55%,
+    var(--color-hero-to, #fff6ec) 100%
+  );
+  overflow: hidden;
+}
+
+.heroDecor1 {
+  position: absolute;
+  top: -100rpx;
+  right: -70rpx;
+  width: 280rpx;
+  height: 280rpx;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--color-hero-glow-1, rgba(255, 171, 102, 0.34)) 0%,
+    rgba(255, 171, 102, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.heroDecor2 {
+  position: absolute;
+  top: 170rpx;
+  left: -90rpx;
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--color-hero-glow-2, rgba(255, 214, 165, 0.42)) 0%,
+    rgba(255, 214, 165, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.heroHeader {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx $page-padding 0;
+}
+
+.heroTitleWrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.heroTitle {
+  font-size: 44rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: 1.2;
+  letter-spacing: 1rpx;
+}
+
+.heroSub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.compareBtn {
+  display: flex;
+  align-items: center;
+  height: 68rpx;
+  padding: 0 24rpx 0 10rpx;
+  border-radius: $radius-round;
+  background: linear-gradient(135deg, $color-primary-light, $color-primary);
+  box-shadow: var(--shadow-primary-btn, 0 4rpx 12rpx rgba(249, 115, 22, 0.3));
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  transition: opacity $transition-fast, transform $transition-fast;
+
+  &:active {
+    transform: scale(0.96);
+    opacity: 0.92;
+  }
+}
+
+.compareIcon {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.24);
+  @include flex-center;
+  margin-right: 10rpx;
+}
+
+.compareIconText {
+  font-size: 24rpx;
+  color: $color-text-white;
+  font-weight: $font-weight-semibold;
+  line-height: 1;
+}
+
+.compareBtnText {
+  font-size: 24rpx;
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+}
+
+// 当日概览
+.overviewRow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx $page-padding 0;
+}
+
+.overviewPill {
+  display: flex;
+  align-items: center;
+  height: 52rpx;
+  padding: 0 20rpx;
+  background-color: var(--color-card-translucent, rgba(255, 255, 255, 0.86));
+  border: 1rpx solid var(--color-index-border, rgba(255, 255, 255, 0.6));
+  border-radius: $radius-round;
+  box-shadow: var(--shadow-card, 0 8rpx 24rpx rgba(196, 130, 80, 0.14));
+  flex-shrink: 0;
+}
+
+.overviewDot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+  flex-shrink: 0;
+}
+
+.overviewDotUp {
+  background-color: $color-rise;
+}
+
+.overviewDotFlat {
+  background-color: $color-flat;
+}
+
+.overviewDotDown {
+  background-color: $color-fall;
+}
+
+.overviewPillText {
+  font-size: 22rpx;
+  color: $color-text-secondary;
+  font-variant-numeric: tabular-nums;
+  margin-right: 14rpx;
+  white-space: nowrap;
+
+  &:last-child {
+    margin-right: 0;
+  }
+}
+
+.overviewAvgLabel {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  margin-right: 8rpx;
+  white-space: nowrap;
+}
+
+.overviewAvgValue {
+  font-size: 24rpx;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+  animation: valueFadeIn 0.32s ease;
+}
+
+// ============ 持仓收益（Hero 玻璃卡） ============
+.portfolioCard {
+  position: relative;
+  z-index: 1;
+  margin: 20rpx $page-padding 0;
+  padding: 28rpx 32rpx;
+  background-color: var(--color-card-translucent, rgba(255, 255, 255, 0.86));
+  border-radius: 32rpx;
+  border: 1rpx solid var(--color-index-border, rgba(255, 255, 255, 0.6));
+  box-shadow: var(--shadow-card-hover, 0 10rpx 30rpx rgba(196, 130, 80, 0.14));
+}
+
+.portfolioHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.portfolioTitleRow {
+  display: flex;
+  align-items: center;
+}
+
+.titleAccent {
+  width: 8rpx;
+  height: 26rpx;
+  border-radius: 6rpx;
+  background: linear-gradient(180deg, $color-primary-light, $color-primary);
+  margin-right: 14rpx;
+  flex-shrink: 0;
+}
+
+.portfolioTitle {
+  font-size: 30rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: 1.3;
+}
+
+.portfolioSub {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+}
+
+.portfolioBody {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.portfolioLabel {
+  display: block;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+}
+
+.portfolioValue {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 46rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: 1.2;
+  letter-spacing: -0.5rpx;
+  font-variant-numeric: tabular-nums;
+  animation: valueFadeIn 0.32s ease;
+}
+
+.portfolioRight {
+  text-align: right;
+}
+
+.portfolioProfit {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 34rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  animation: valueFadeIn 0.32s ease;
+}
+
+.portfolioRate {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  font-variant-numeric: tabular-nums;
+}
+
+.portfolioFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx dashed $color-divider;
+}
+
+.portfolioFooterLabel {
+  font-size: 24rpx;
+  color: $color-text-secondary;
+}
+
+.portfolioFooterValue {
+  font-size: 28rpx;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+  animation: valueFadeIn 0.32s ease;
+}
+
+// ============ 分组切换 ============
+.groupBar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  margin-top: 22rpx;
+}
+
+.groupScroll {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.groupTabs {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12rpx 0 $page-padding;
+}
+
+.groupTab {
+  display: inline-flex;
+  align-items: center;
+  height: 56rpx;
+  padding: 0 22rpx;
+  margin-right: 14rpx;
+  border-radius: $radius-round;
+  background-color: var(--color-card-translucent, rgba(255, 255, 255, 0.86));
+  border: 1rpx solid var(--color-index-border, rgba(255, 255, 255, 0.6));
+  flex-shrink: 0;
+  transition: background-color $transition-fast, border-color $transition-fast, opacity $transition-fast;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.groupTabActive {
+  background: linear-gradient(135deg, $color-primary-light, $color-primary);
+  border-color: transparent;
+  box-shadow: 0 4rpx 12rpx rgba(249, 115, 22, 0.26);
+}
+
+.groupTabText {
+  font-size: 24rpx;
+  color: $color-text-secondary;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.groupTabTextActive {
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+}
+
+.groupTabCount {
+  margin-left: 8rpx;
+  padding: 2rpx 10rpx;
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  background-color: $color-bg-hover;
+  border-radius: $radius-round;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.groupTabCountActive {
+  color: $color-text-white;
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.groupManageBtn {
+  flex-shrink: 0;
+  height: 56rpx;
+  padding: 0 22rpx;
+  margin-right: $page-padding;
+  margin-left: 6rpx;
+  border-radius: $radius-round;
+  background-color: var(--color-card-translucent, rgba(255, 255, 255, 0.86));
+  border: 1rpx solid var(--color-search-border, rgba(249, 115, 22, 0.2));
+  @include flex-center;
+  transition: background-color $transition-fast, opacity $transition-fast;
+
+  &:active {
+    background-color: var(--color-press-warm, rgba(249, 115, 22, 0.08));
+  }
+}
+
+.groupManageText {
+  font-size: 24rpx;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+// ============ 排序 ============
+.sortWrap {
+  position: relative;
+  z-index: 1;
+  padding: 18rpx $page-padding 0;
+}
+
+.sortBar {
+  display: flex;
+  align-items: center;
+  padding: 6rpx;
+  background-color: var(--color-card-translucent, rgba(255, 255, 255, 0.86));
+  border-radius: $radius-round;
+  border: 1rpx solid var(--color-index-border, rgba(255, 255, 255, 0.6));
+}
+
+.sortItem {
+  flex: 1;
+  height: 56rpx;
+  border-radius: $radius-round;
+  @include flex-center;
+  transition: background-color $transition-fast;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.activeSort {
+  background-color: $color-primary-bg;
+}
+
+.sortItemDone {
+  background: linear-gradient(135deg, $color-primary-light, $color-primary);
+  box-shadow: 0 4rpx 12rpx rgba(249, 115, 22, 0.26);
+}
+
+.sortText {
+  font-size: 22rpx;
+  color: $color-text-secondary;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.sortTextActive {
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.sortTextDone {
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+}
+
+.editHint {
+  position: relative;
+  z-index: 1;
+  padding: 16rpx $page-padding 0;
+}
+
+.editHintText {
+  display: block;
+  padding: 14rpx 22rpx;
+  font-size: 22rpx;
+  color: $color-primary;
+  background-color: $color-primary-bg;
+  border-radius: 20rpx;
+  line-height: 1.5;
+}
+
+// ============ 自选列表 ============
+.list {
+  padding: 8rpx $page-padding 0;
+}
+
+.itemWrapper {
+  @include card-base;
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+  border-radius: 32rpx;
+  overflow: hidden;
+  transition: box-shadow $transition-fast, border-color $transition-fast;
+}
+
+.itemWrapperEditing {
+  flex-direction: column;
+  align-items: stretch;
+
+  .itemContent {
+    flex: none;
+    padding-bottom: 20rpx;
+  }
+}
+
+.itemContent {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 28rpx 16rpx 28rpx 34rpx;
+  transition: background-color $transition-fast;
+
+  &:active {
+    background-color: var(--color-press-warm, rgba(249, 115, 22, 0.08));
+  }
+}
+
+.rateBar {
+  position: absolute;
+  left: 0;
+  top: 26rpx;
+  bottom: 26rpx;
+  width: 8rpx;
+  border-radius: 0 8rpx 8rpx 0;
+}
+
+.rateBarUp {
+  background-color: $color-rise;
+}
+
+.rateBarDown {
+  background-color: $color-fall;
+}
+
+.rateBarFlat {
+  background-color: $color-flat;
+}
+
+.left {
+  flex: 1;
+  min-width: 0;
+  padding-right: 12rpx;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.nameDot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  margin-right: 10rpx;
+  flex-shrink: 0;
+}
+
+.fundName {
+  font-size: 30rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: 1.35;
+  @include text-ellipsis;
+}
+
+.pinnedTag {
+  flex-shrink: 0;
+  margin-left: 10rpx;
+  padding: 2rpx 10rpx;
+  font-size: 18rpx;
+  color: $color-primary;
+  background-color: $color-primary-bg;
+  border-radius: 8rpx;
+  line-height: 1.5;
+}
+
+.updatedTag {
+  flex-shrink: 0;
+  margin-left: 8rpx;
+  padding: 2rpx 10rpx;
+  font-size: 18rpx;
+  color: $color-primary;
+  background-color: $color-primary-bg;
+  border-radius: 8rpx;
+  line-height: 1.5;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 8rpx;
+}
+
+.fundCode {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.groupTag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 12rpx;
+  padding: 2rpx 12rpx;
+  border-radius: $radius-round;
+  background-color: $color-bg-subtle;
+  border: 1rpx solid $color-border;
+  line-height: 1.5;
+}
+
+.groupTagDot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  margin-right: 6rpx;
+  flex-shrink: 0;
+}
+
+.groupTagText {
+  font-size: 20rpx;
+  color: $color-text-secondary;
+  line-height: 1.2;
+}
+
+.updateTime {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  line-height: 1.3;
+}
+
+.holdingRow {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12rpx;
+  padding: 8rpx 14rpx;
+  background-color: $color-bg-subtle;
+  border-radius: 14rpx;
+}
+
+.holdingRowText {
+  font-size: 22rpx;
+  color: $color-text-secondary;
+  margin-right: 10rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.holdingRowProfit {
+  font-size: 22rpx;
+  font-weight: $font-weight-medium;
+  font-variant-numeric: tabular-nums;
+  animation: valueFadeIn 0.32s ease;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  padding-right: 4rpx;
+}
+
+.ratePill {
+  min-width: 132rpx;
+  padding: 10rpx 18rpx;
+  border-radius: 20rpx;
+  @include flex-center;
+  box-sizing: border-box;
+}
+
+.rateUp {
+  background-color: $color-rise-bg;
+
+  .changeRate {
+    color: $color-rise;
+  }
+}
+
+.rateDown {
+  background-color: $color-fall-bg;
+
+  .changeRate {
+    color: $color-fall;
+  }
+}
+
+.rateFlat {
+  background-color: $color-bg-hover;
+
+  .changeRate {
+    color: $color-flat;
+  }
+}
+
+.changeRate {
+  font-size: 34rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  animation: valueFadeIn 0.32s ease;
+}
+
+.estimateNet {
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+// 右侧轻量图标操作
+.actionsCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0 20rpx 0 6rpx;
+}
+
+.iconBtn {
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 50%;
+  background-color: $color-bg-subtle;
+  border: 1rpx solid $color-border;
+  @include flex-center;
+  transition: background-color $transition-fast, transform $transition-fast, border-color $transition-fast;
+
+  & + .iconBtn {
+    margin-top: 12rpx;
+  }
+
+  &:active {
+    background-color: var(--color-press-warm, rgba(249, 115, 22, 0.08));
+    transform: scale(0.94);
+  }
+}
+
+.iconBtnActive {
+  background: linear-gradient(135deg, $color-primary-light, $color-primary);
+  border-color: transparent;
+  box-shadow: 0 4rpx 10rpx rgba(249, 115, 22, 0.28);
+}
+
+.iconBtnDelete {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.iconBtnText {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+}
+
+.iconBtnTextActive {
+  color: $color-text-white;
+}
+
+.iconBtnDeleteText {
+  color: $color-text-tertiary;
+}
+
+// 编辑态工具栏
+.editBar {
+  display: flex;
+  align-items: center;
+  padding: 4rpx 24rpx 24rpx 34rpx;
+  border-top: 1rpx dashed $color-divider;
+}
+
+.editBtn {
+  flex: 1;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18rpx;
+  background-color: $color-bg-subtle;
+  border: 1rpx solid $color-border;
+  transition: background-color $transition-fast, opacity $transition-fast;
+
+  & + .editBtn {
+    margin-left: 12rpx;
+  }
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.editBtnPinned {
+  background-color: $color-primary-bg;
+  border-color: transparent;
+}
+
+.editBtnIcon {
+  font-size: 20rpx;
+  color: $color-text-secondary;
+  line-height: 1;
+  margin-right: 6rpx;
+}
+
+.editBtnText {
+  font-size: 22rpx;
+  color: $color-text-secondary;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.editBtnTextPinned {
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.editBtnGroupDot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: 6rpx;
+}
+
+// 合规提示
+.disclaimer {
+  padding: 24rpx $page-padding 36rpx;
+  text-align: center;
+}
+
+.disclaimerText {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  line-height: 1.6;
+}
+
+// ============ 底部弹层 ============
+.sheetMask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1000;
+  background-color: rgba(40, 24, 12, 0.45);
+  display: flex;
+  align-items: flex-end;
+}
+
+.sheetPanel {
+  width: 100%;
+  max-height: 82vh;
+  overflow-y: auto;
+  background-color: $color-bg-card;
+  border-radius: 40rpx 40rpx 0 0;
+  padding: 20rpx 32rpx 40rpx;
+  box-sizing: border-box;
+  box-shadow: 0 -12rpx 40rpx rgba(40, 24, 12, 0.16);
+}
+
+.sheetHandle {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 8rpx;
+  background-color: $color-border;
+  margin: 0 auto 24rpx;
+}
+
+.sheetTitle {
+  display: block;
+  font-size: 34rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.sheetDesc {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.inputHint {
+  display: block;
+  margin-top: 28rpx;
+  font-size: 24rpx;
+  color: $color-text-secondary;
+  line-height: 1.5;
+}
+
+.thresholdRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20rpx;
+  padding: 12rpx 24rpx;
+  background-color: $color-bg-subtle;
+  border-radius: 24rpx;
+  border: 2rpx solid $color-border;
+}
+
+.thresholdPrefix {
+  font-size: 40rpx;
+  color: $color-text-secondary;
+  margin-right: 12rpx;
+}
+
+.thresholdSuffix {
+  font-size: 36rpx;
+  color: $color-text-secondary;
+  margin-left: 12rpx;
+}
+
+.thresholdInput {
+  flex: 1;
+  height: 76rpx;
+  text-align: center;
+  font-size: 44rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.inputPlaceholder {
+  color: $color-text-disabled;
+  font-size: 32rpx;
+}
+
+.inputError {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: $color-rise;
+  text-align: center;
+}
+
+.sheetActions {
+  display: flex;
+  align-items: center;
+  margin-top: 28rpx;
+}
+
+.sheetDangerBtn {
+  flex: 1;
+  height: 88rpx;
+  margin-right: 16rpx;
+  border-radius: 24rpx;
+  background-color: $color-rise-bg;
+  @include flex-center;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.sheetDangerText {
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+  color: $color-rise;
+}
+
+.sheetPrimaryBtn {
+  flex: 1;
+  height: 88rpx;
+  margin-top: 28rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, $color-primary-light, $color-primary);
+  box-shadow: var(--shadow-primary-btn, 0 4rpx 12rpx rgba(249, 115, 22, 0.3));
+  @include flex-center;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.sheetActions .sheetPrimaryBtn {
+  margin-top: 0;
+}
+
+.sheetPrimaryText {
+  font-size: 28rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+}
+
+.sheetCancel {
+  margin-top: 16rpx;
+  height: 88rpx;
+  border-radius: 24rpx;
+  background-color: $color-bg-hover;
+  @include flex-center;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.sheetCancelText {
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+}
+
+// ============ 微信订阅提醒 ============
+.subscribeBox {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 22rpx;
+  border-radius: 24rpx;
+  background-color: $color-bg-subtle;
+  border: 2rpx solid $color-border;
+  transition: background-color $transition-fast, border-color $transition-fast;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.subscribeBoxActive {
+  background-color: $color-primary-bg;
+  border-color: $color-primary;
+
+  .subscribeIcon {
+    background: linear-gradient(135deg, $color-primary-light, $color-primary);
+    border-color: transparent;
+  }
+
+  .subscribeIconText {
+    color: $color-text-white;
+  }
+}
+
+.subscribeIcon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background-color: $color-bg-card;
+  border: 1rpx solid $color-border;
+  @include flex-center;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+  transition: background-color $transition-fast;
+}
+
+.subscribeIconText {
+  font-size: 22rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-tertiary;
+  line-height: 1;
+}
+
+.subscribeInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.subscribeTitle {
+  display: block;
+  font-size: 26rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  line-height: 1.4;
+}
+
+.subscribeDesc {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  line-height: 1.5;
+}
+
+.subscribeCheck {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 2rpx solid $color-border;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  @include flex-center;
+}
+
+.subscribeCheckActive {
+  background: linear-gradient(135deg, $color-primary-light, $color-primary);
+  border-color: transparent;
+}
+
+.subscribeCheckText {
+  font-size: 22rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+  line-height: 1;
+}
+
+// 触发提醒列表
+.alertItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 22rpx;
+  background-color: $color-bg-subtle;
+  border: 1rpx solid $color-border;
+}
+
+.alertInfo {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16rpx;
+}
+
+.alertName {
+  display: block;
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.alertThreshold {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+}
+
+.alertRate {
+  font-size: 34rpx;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+// ============ 分组管理 ============
+.groupAddRow {
+  display: flex;
+  align-items: center;
+  margin-top: 28rpx;
+}
+
+.groupAddInput {
+  flex: 1;
+  min-width: 0;
+  height: 76rpx;
+  padding: 0 22rpx;
+  background-color: $color-bg-subtle;
+  border: 2rpx solid $color-border;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+  color: $color-text-primary;
+}
+
+.groupAddBtn {
+  height: 76rpx;
+  padding: 0 30rpx;
+  margin-left: 12rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, $color-primary-light, $color-primary);
+  box-shadow: var(--shadow-primary-btn, 0 4rpx 12rpx rgba(249, 115, 22, 0.3));
+  @include flex-center;
+  flex-shrink: 0;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.groupAddBtnText {
+  font-size: 26rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-white;
+  line-height: 1;
+}
+
+.groupList {
+  margin-top: 20rpx;
+  max-height: 420rpx;
+  overflow-y: auto;
+}
+
+.groupEmpty {
+  display: block;
+  padding: 40rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: $color-text-tertiary;
+}
+
+.groupRow {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 22rpx;
+  margin-top: 12rpx;
+  border-radius: 20rpx;
+  background-color: $color-bg-subtle;
+  border: 1rpx solid $color-border;
+}
+
+.groupRowInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.groupRowName {
+  font-size: 26rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.groupRowCount {
+  margin-left: 12rpx;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  flex-shrink: 0;
+}
+
+.groupRowAction {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  padding: 8rpx 16rpx;
+  font-size: 22rpx;
+  color: $color-primary;
+  background-color: $color-primary-bg;
+  border-radius: 12rpx;
+  line-height: 1.4;
+}
+
+.groupRowDelete {
+  flex-shrink: 0;
+  margin-left: 10rpx;
+  padding: 8rpx 16rpx;
+  font-size: 22rpx;
+  color: $color-rise;
+  background-color: $color-rise-bg;
+  border-radius: 12rpx;
+  line-height: 1.4;
+}
+
+.groupRenameRow {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.groupRenameInput {
+  flex: 1;
+  min-width: 0;
+  height: 64rpx;
+  padding: 0 16rpx;
+  background-color: $color-bg-card;
+  border: 2rpx solid $color-border;
+  border-radius: 14rpx;
+  font-size: 24rpx;
+  color: $color-text-primary;
+}
+
+.groupRenameSave {
+  flex-shrink: 0;
+  height: 64rpx;
+  padding: 0 20rpx;
+  margin-left: 10rpx;
+  border-radius: 14rpx;
+  background: linear-gradient(135deg, $color-primary-light, $color-primary);
+  @include flex-center;
+}
+
+.groupRenameSaveText {
+  font-size: 22rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-white;
+  line-height: 1;
+}
+
+.groupRenameCancel {
+  flex-shrink: 0;
+  height: 64rpx;
+  padding: 0 20rpx;
+  margin-left: 10rpx;
+  border-radius: 14rpx;
+  background-color: $color-bg-hover;
+  @include flex-center;
+}
+
+.groupRenameCancelText {
+  font-size: 22rpx;
+  color: $color-text-secondary;
+  line-height: 1;
+}
+
+// ============ 移动分组 ============
+.groupPickerList {
+  margin-top: 24rpx;
+  max-height: 460rpx;
+  overflow-y: auto;
+}
+
+.groupPickerItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88rpx;
+  padding: 0 24rpx;
+  margin-bottom: 12rpx;
+  border-radius: 22rpx;
+  background-color: $color-bg-subtle;
+  border: 2rpx solid transparent;
+  transition: background-color $transition-fast, border-color $transition-fast;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.groupPickerItemActive {
+  background-color: $color-primary-bg;
+  border-color: $color-primary;
+}
+
+.groupPickerName {
+  font-size: 28rpx;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.groupPickerNameActive {
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.groupPickerCheck {
+  font-size: 28rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+.groupPickerHint {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  text-align: center;
+  line-height: 1.5;
+}
+
+@keyframes valueFadeIn {
+  0% {
+    opacity: 0.3;
+    transform: translateY(2rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

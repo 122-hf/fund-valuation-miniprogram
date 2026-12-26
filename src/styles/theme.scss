@@ -1,0 +1,55 @@
+// ============================================
+// 基金估值小程序 - 主题配色变量（暖色可爱风）
+// 颜色指向运行时 CSS 变量，由 app.scss 定义浅色/深色两套取值
+// ============================================
+
+// 品牌主题色（暖橙）
+$color-primary: var(--color-primary, #f97316);
+$color-primary-light: var(--color-primary-light, #fb923c);
+$color-primary-dark: var(--color-primary-dark, #ea580c);
+$color-primary-bg: var(--color-primary-bg, rgba(249, 115, 22, 0.12));
+$color-primary-bg-strong: var(--color-primary-bg-strong, rgba(249, 115, 22, 0.2));
+
+// 涨跌色（A股习惯：红涨绿跌）
+$color-rise: var(--color-rise, #ef5350);
+$color-rise-bg: var(--color-rise-bg, rgba(239, 83, 80, 0.1));
+$color-fall: var(--color-fall, #2fa36b);
+$color-fall-bg: var(--color-fall-bg, rgba(47, 163, 107, 0.1));
+$color-flat: var(--color-flat, #b09a8e);
+
+// 功能色
+$color-success: var(--color-success, #2fa36b);
+$color-warning: var(--color-warning, #f59e0b);
+$color-error: var(--color-error, #ef5350);
+$color-info: var(--color-info, #f97316);
+
+// 背景色（奶油暖调）
+$color-bg-page: var(--color-bg-page, #fff6ec);
+$color-bg-card: var(--color-bg-card, #ffffff);
+$color-bg-hover: var(--color-bg-hover, #fbf1e7);
+$color-bg-subtle: var(--color-bg-subtle, #fffbf6);
+$color-bg-segment: var(--color-bg-segment, #f4e8da);
+$color-bg-mask: var(--color-bg-mask, rgba(74, 52, 43, 0.45));
+$color-bg-skeleton: var(--color-bg-skeleton, #f6eadf);
+
+// 文本色（暖棕）
+$color-text-primary: var(--color-text-primary, #4a342b);
+$color-text-secondary: var(--color-text-secondary, #7d6558);
+$color-text-tertiary: var(--color-text-tertiary, #a89284);
+$color-text-disabled: var(--color-text-disabled, #d4c3b6);
+$color-text-white: var(--color-text-white, #ffffff);
+
+// 边框色
+$color-border: var(--color-border, #efe0d2);
+$color-card-border: var(--color-card-border, rgba(122, 82, 54, 0.08));
+$color-divider: var(--color-divider, #f5eadf);
+
+// 辅助色
+$color-bar-muted: var(--color-bar-muted, #e0cec0);
+$color-skeleton-1: var(--color-skeleton-1, #f8efe6);
+$color-skeleton-2: var(--color-skeleton-2, #f0e1d2);
+
+// 底部导航栏
+$tab-bar-bg: var(--tab-bar-bg, #fffdf9);
+$tab-bar-active-color: var(--tab-bar-active-color, #f97316);
+$tab-bar-inactive-color: var(--tab-bar-inactive-color, #b09a8e);
